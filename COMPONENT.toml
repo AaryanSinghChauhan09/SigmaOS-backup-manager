@@ -1,0 +1,9 @@
+[component]
+name = "backup-manager"
+description = "Backup job and restore point management"
+version = "0.1.0"
+license = "GPL-3.0-or-later"
+category = "system"
+provides = ["backup-jobs", "snapshots"]
+depends = []
+entrypoint = "sigmaos-backup-manager"

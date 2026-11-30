@@ -1,0 +1,37 @@
+# SigmaOS-backup-manager
+
+Backup job and restore point management for SigmaOS.
+
+## Features
+
+- **Backup Jobs**: Named jobs with sources, destination, type, schedule
+- **Backup Types**: Full, incremental, differential
+- **Schedules**: Manual, daily, weekly, interval-based
+- **Snapshots**: Recorded restore points with size, file count, verification
+- **Retention Policy**: Keep newest N snapshots per job
+- **Verification**: Post-backup integrity checks
+- **JSON Persistence**: `$XDG_STATE_HOME/sigmaos/backup-manager.json`
+
+## CLI
+
+```
+sigmaos-backup-manager jobs
+sigmaos-backup-manager add <name> <dest> <src...>
+sigmaos-backup-manager remove <name>
+sigmaos-backup-manager set-type <name> <full|incremental|differential>
+sigmaos-backup-manager set-schedule <name> <manual|daily:H|weekly:D|interval:H>
+sigmaos-backup-manager set-retention <name> <n>
+sigmaos-backup-manager run <name>
+sigmaos-backup-manager complete <snap> <size> <files> <verified>
+sigmaos-backup-manager snapshots [job]
+sigmaos-backup-manager delete-snapshot <id>
+sigmaos-backup-manager enforce-retention <job>
+sigmaos-backup-manager stats
+sigmaos-backup-manager path
+```
+
+## See Also
+
+- [SigmaOS-snapshot](https://github.com/AaryanSinghChauhan09/SigmaOS-snapshot)
+- [SigmaOS-timeshift](https://github.com/AaryanSinghChauhan09/SigmaOS-timeshift)
+- [SigmaOS-storage-manager](https://github.com/AaryanSinghChauhan09/SigmaOS-storage-manager)
