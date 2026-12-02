@@ -55,9 +55,15 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
     match args[1].as_str() {
         "jobs" => {
             for j in mgr.list_jobs() {
-                println!("{} type={:?} dest={} sources={} enabled={} retention={}",
-                    j.name, j.backup_type, j.destination, j.sources.len(),
-                    j.enabled, j.retention);
+                println!(
+                    "{} type={:?} dest={} sources={} enabled={} retention={}",
+                    j.name,
+                    j.backup_type,
+                    j.destination,
+                    j.sources.len(),
+                    j.enabled,
+                    j.retention
+                );
             }
         }
         "add" => {
@@ -66,9 +72,10 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
                 process::exit(1);
             }
             let mut job = BackupJob::new(args[2].clone(), args[4..].to_vec(), args[3].clone())?;
-            if let Some(t) = args.iter().find_map(|a| {
-                if a.starts_with("--type=") { Some(parse_type(&a[7..])) } else { None }
-            }) {
+            if let Some(t) = args
+                .iter()
+                .find_map(|a| a.strip_prefix("--type=").map(parse_type))
+            {
                 job.backup_type = t;
             }
             mgr.add_job(job)?;
@@ -141,7 +148,10 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
         }
         "complete" => {
             if args.len() < 6 {
-                eprintln!("Usage: {} complete <snap> <size> <files> <verified>", args[0]);
+                eprintln!(
+                    "Usage: {} complete <snap> <size> <files> <verified>",
+                    args[0]
+                );
                 process::exit(1);
             }
             let size: u64 = args[3].parse()?;
@@ -154,9 +164,10 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
         "snapshots" => {
             let job_filter = args.get(2).map(|s| s.as_str());
             for s in mgr.list_snapshots(job_filter) {
-                println!("{} job={} type={:?} taken={} size={} files={} verified={}",
-                    s.id, s.job, s.backup_type, s.taken_at, s.size_bytes,
-                    s.file_count, s.verified);
+                println!(
+                    "{} job={} type={:?} taken={} size={} files={} verified={}",
+                    s.id, s.job, s.backup_type, s.taken_at, s.size_bytes, s.file_count, s.verified
+                );
             }
         }
         "delete-snapshot" => {

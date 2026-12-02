@@ -75,12 +75,18 @@ pub struct BackupJob {
 
 impl BackupJob {
     /// Creates a new backup job.
-    pub fn new(name: String, sources: Vec<String>, destination: String) -> Result<Self, BackupError> {
+    pub fn new(
+        name: String,
+        sources: Vec<String>,
+        destination: String,
+    ) -> Result<Self, BackupError> {
         if name.is_empty() {
             return Err(BackupError::InvalidJob("name required".into()));
         }
         if sources.is_empty() {
-            return Err(BackupError::InvalidJob("at least one source required".into()));
+            return Err(BackupError::InvalidJob(
+                "at least one source required".into(),
+            ));
         }
         if destination.is_empty() {
             return Err(BackupError::InvalidJob("destination required".into()));
@@ -160,7 +166,12 @@ impl BackupManager {
             }
         }
 
-        Ok(Self { jobs, snapshots, running, state_path })
+        Ok(Self {
+            jobs,
+            snapshots,
+            running,
+            state_path,
+        })
     }
 
     /// Persists state to disk.
@@ -227,7 +238,9 @@ impl BackupManager {
         let id = format!(
             "snap-{}-{}",
             job_name,
-            Utc::now().timestamp_nanos_opt().unwrap_or_else(|| Utc::now().timestamp())
+            Utc::now()
+                .timestamp_nanos_opt()
+                .unwrap_or_else(|| Utc::now().timestamp())
         );
         let snapshot = BackupSnapshot {
             id: id.clone(),
@@ -267,7 +280,7 @@ impl BackupManager {
     pub fn list_snapshots(&self, job: Option<&str>) -> Vec<&BackupSnapshot> {
         self.snapshots
             .values()
-            .filter(|s| job.map_or(true, |j| s.job == j))
+            .filter(|s| job.is_none_or(|j| s.job == j))
             .collect()
     }
 
@@ -283,11 +296,7 @@ impl BackupManager {
 
     /// Enforces retention policy for a job: keeps newest N snapshots.
     pub fn enforce_retention(&mut self, job_name: &str) -> usize {
-        let retention = self
-            .jobs
-            .get(job_name)
-            .map(|j| j.retention)
-            .unwrap_or(0);
+        let retention = self.jobs.get(job_name).map(|j| j.retention).unwrap_or(0);
         if retention == 0 {
             return 0;
         }
@@ -382,7 +391,10 @@ mod tests {
         let mut mgr = BackupManager::new(path).unwrap();
         mgr.add_job(job("daily")).unwrap();
         mgr.running = true;
-        assert!(matches!(mgr.start_backup("daily"), Err(BackupError::BackupInProgress)));
+        assert!(matches!(
+            mgr.start_backup("daily"),
+            Err(BackupError::BackupInProgress)
+        ));
     }
 
     #[test]
@@ -390,7 +402,10 @@ mod tests {
         let temp_dir = tempdir().unwrap();
         let path = temp_dir.path().join("backup.json");
         let mut mgr = BackupManager::new(path).unwrap();
-        assert!(matches!(mgr.start_backup("ghost"), Err(BackupError::JobNotFound(_))));
+        assert!(matches!(
+            mgr.start_backup("ghost"),
+            Err(BackupError::JobNotFound(_))
+        ));
     }
 
     #[test]
