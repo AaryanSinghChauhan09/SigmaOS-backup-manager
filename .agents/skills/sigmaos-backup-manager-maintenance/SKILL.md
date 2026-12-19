@@ -1,6 +1,6 @@
 ---
 name: sigmaos-backup-manager-maintenance
-description: Maintain SigmaOS-backup-manager (system): Backup job and restore point management
+description: "Maintain SigmaOS-backup-manager (system): Backup job and restore point management"
 ---
 
 # SigmaOS-backup-manager Maintenance & Parity Skill
