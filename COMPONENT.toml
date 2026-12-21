@@ -7,3 +7,6 @@ category = "system"
 provides = ["backup-jobs", "snapshots"]
 depends = []
 entrypoint = "sigmaos-backup-manager"
+
+[maturity]
+status = "implemented"
