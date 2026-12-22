@@ -32,6 +32,6 @@ sigmaos-backup-manager path
 
 ## See Also
 
-- [SigmaOS-snapshot](https://github.com/AaryanSinghChauhan09/SigmaOS-snapshot)
-- [SigmaOS-timeshift](https://github.com/AaryanSinghChauhan09/SigmaOS-timeshift)
-- [SigmaOS-storage-manager](https://github.com/AaryanSinghChauhan09/SigmaOS-storage-manager)
+- [SigmaOS-snapshot](https://github.com/AaryanSinghChauhan09/SigmaOS-snapshot) — Btrfs system snapshot and rollback controller — create, list, restore, delete, diff, and clean snapshots with pacman hook integration.
+- [SigmaOS-timeshift](https://github.com/AaryanSinghChauhan09/SigmaOS-timeshift) — System snapshot and restore tool using rsync-style and Btrfs snapshot modes for SigmaOS
+- [SigmaOS-storage-manager](https://github.com/AaryanSinghChauhan09/SigmaOS-storage-manager) — Storage device and filesystem management
