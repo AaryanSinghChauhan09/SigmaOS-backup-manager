@@ -8,5 +8,9 @@ provides = ["backup-jobs", "snapshots"]
 depends = []
 entrypoint = "sigmaos-backup-manager"
 
+[contract]
+provides = ["sigmaos-backup-manager"]
+depends_on = []
+
 [maturity]
 status = "implemented"

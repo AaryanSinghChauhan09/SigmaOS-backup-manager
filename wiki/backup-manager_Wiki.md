@@ -6,7 +6,7 @@ Backup job and restore point management
 
 SigmaOS-backup-manager is a SigmaOS component. **Category:** system
 
-**Provides:** (none declared)
+**Provides:** `sigmaos-backup-manager`
 
 **Depends on:** (none)
 
