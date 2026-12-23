@@ -13,4 +13,4 @@ provides = ["sigmaos-backup-manager"]
 depends_on = []
 
 [maturity]
-status = "implemented"
+status = "Implemented"

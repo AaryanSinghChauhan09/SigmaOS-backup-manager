@@ -30,6 +30,13 @@ sigmaos-backup-manager stats
 sigmaos-backup-manager path
 ```
 
+## Build & Test
+
+```sh
+cargo build
+cargo test
+```
+
 ## See Also
 
 - [SigmaOS-snapshot](https://github.com/AaryanSinghChauhan09/SigmaOS-snapshot) — Btrfs system snapshot and rollback controller — create, list, restore, delete, diff, and clean snapshots with pacman hook integration.
