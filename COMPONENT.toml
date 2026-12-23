@@ -5,12 +5,10 @@ version = "0.1.0"
 language = "rust"
 license = "GPL-3.0-or-later"
 category = "system"
-provides = ["backup-jobs", "snapshots"]
-depends = []
 entrypoint = "sigmaos-backup-manager"
 
 [contract]
-provides = ["sigmaos-backup-manager"]
+provides = ["sigmaos-backup-manager", "backup-jobs", "snapshots"]
 depends_on = []
 
 [maturity]
