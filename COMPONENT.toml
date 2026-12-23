@@ -4,7 +4,7 @@ description = "Backup job and restore point management"
 version = "0.1.0"
 language = "rust"
 license = "GPL-3.0-or-later"
-category = "system"
+category = "Storage"
 entrypoint = "sigmaos-backup-manager"
 
 [contract]
